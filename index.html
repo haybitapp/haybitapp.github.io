@@ -1,0 +1,627 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Haybit — Cozy Habits &amp; To-Do Companion</title>
+<meta name="description" content="Turn tiny daily habits into growing clay friends. No broken streaks, no guilt — just cozy daily progress on iOS &amp; Android.">
+<meta name="theme-color" content="#FFF8EA" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#18130E" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="light dark">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Haybit">
+<meta property="og:title" content="Haybit — Cozy Habits &amp; To-Do (No Streaks, No Guilt)">
+<meta property="og:description" content="Turn tiny daily habits into growing clay friends. Missing a day never wipes your progress. Free to start on iOS &amp; Android.">
+<meta property="og:url" content="https://haybitapp.github.io/">
+<meta property="og:image" content="https://haybitapp.github.io/assets/haybit.png">
+<meta property="og:image:width" content="512">
+<meta property="og:image:height" content="512">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Haybit — Cozy Habits &amp; To-Do">
+<meta name="twitter:description" content="Grow tiny clay friends with every habit. Zero broken streaks, zero guilt. Free on iOS &amp; Android.">
+<meta name="twitter:image" content="https://haybitapp.github.io/assets/haybit.png">
+<link rel="canonical" href="https://haybitapp.github.io/">
+<link rel="icon" href="assets/haybit.png">
+<link rel="apple-touch-icon" href="assets/haybit.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<script>
+(function(){
+  var ua = navigator.userAgent || "", d = document.documentElement;
+  var ios = /iPhone|iPad|iPod/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+  d.classList.add(ios ? "ios" : (/Android/i.test(ua) ? "android" : "desktop"));
+  var q = new URLSearchParams(location.search).get("lang");
+  var nav = (navigator.language || "en").toLowerCase();
+  var lang = (q === "tr" || q === "en") ? q : (nav.indexOf("tr") === 0 ? "tr" : "en");
+  d.dataset.lang = lang;
+  d.lang = lang;
+})();
+</script>
+<style>
+:root{
+  --bg:#FFF8EA;--card:#FFFDF7;--line:#E9DABF;--line-strong:#C8B38E;
+  --ink:#3A2A12;--soft:#6E5A40;
+  --gold:#F5B83D;--gold-bg:#FDF0CB;--gold-ink:#6B4700;
+  --meadow:#5B9B3A;--meadow-bg:#E8F4DF;--meadow-line:#C8E3B5;
+  --cta-bg:#3A2A12;--cta-fg:#FFF8EA;
+  --glow-1:rgba(245,184,61,.24);--glow-2:rgba(140,197,106,.18);
+  --shadow-card:0 2px 6px rgba(58,42,18,.05),0 14px 32px -16px rgba(58,42,18,.16);
+  --shadow-screen:0 4px 10px rgba(58,42,18,.08),0 26px 52px -22px rgba(58,42,18,.34);
+  --shadow-cta:0 2px 0 rgba(255,255,255,.12) inset,0 12px 24px -10px rgba(58,42,18,.45);
+  --banner-1:#4B3516;--banner-2:#6F4E1E;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#18130E;--card:#231C14;--line:#382E22;--line-strong:#5A4B38;
+    --ink:#FAF0DF;--soft:#B9A68B;
+    --gold:#F5B83D;--gold-bg:#332814;--gold-ink:#FBD77E;
+    --meadow:#96CF74;--meadow-bg:#1F2E18;--meadow-line:#334B27;
+    --cta-bg:#F5B83D;--cta-fg:#2A1D0A;
+    --glow-1:rgba(245,184,61,.16);--glow-2:rgba(140,197,106,.12);
+    --shadow-card:0 1px 0 rgba(255,255,255,.04) inset,0 14px 32px -16px rgba(0,0,0,.65);
+    --shadow-screen:0 4px 12px rgba(0,0,0,.35),0 28px 56px -22px rgba(0,0,0,.82);
+    --shadow-cta:0 12px 26px -12px rgba(0,0,0,.75);
+    --banner-1:#2C2011;--banner-2:#4B3516;
+  }
+}
+
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font:400 16px/1.6 "Nunito",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+  -webkit-font-smoothing:antialiased;overflow-x:hidden;
+}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+.wrap{width:100%;max-width:1060px;margin:0 auto;padding:0 18px}
+.sr-only{
+  position:absolute;width:1px;height:1px;padding:0;margin:-1px;
+  overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0;
+}
+
+/* Language visibility */
+html[data-lang="en"] [data-tr]{display:none !important}
+html[data-lang="tr"] [data-en]{display:none !important}
+
+/* Ambient warm glow */
+.hero-bg{
+  position:relative;
+  background:
+    radial-gradient(620px 340px at 18% -4%,var(--glow-1),transparent 70%),
+    radial-gradient(560px 320px at 84% 6%,var(--glow-2),transparent 72%);
+}
+
+/* Top bar */
+header{padding:16px 0 6px}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{display:inline-flex;align-items:center;gap:10px;text-decoration:none}
+.brand img{width:40px;height:40px;border-radius:11px;box-shadow:0 4px 12px -4px rgba(58,42,18,.28)}
+.brand-name{font:800 22px/1 "Baloo 2",sans-serif;letter-spacing:-.01em}
+.lang-switch{
+  display:inline-flex;padding:3px;border-radius:999px;
+  background:var(--card);border:1px solid var(--line);
+}
+.lang-switch button{
+  border:0;background:transparent;color:var(--soft);cursor:pointer;
+  font:700 13px/1 "Nunito",sans-serif;padding:7px 12px;border-radius:999px;
+  min-width:40px;min-height:32px;touch-action:manipulation;
+}
+.lang-switch button[aria-pressed="true"]{background:var(--gold-bg);color:var(--gold-ink)}
+.lang-switch button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+
+/* Hero */
+.hero{padding:28px 0 12px;text-align:center}
+.pill{
+  display:inline-flex;align-items:center;gap:7px;padding:6px 14px;border-radius:999px;
+  background:var(--meadow-bg);color:var(--meadow);border:1px solid var(--meadow-line);
+  font:700 13px/1.2 "Nunito",sans-serif;letter-spacing:.01em;
+}
+.hero h1{
+  margin:16px auto 0;max-width:16ch;
+  font:800 clamp(34px,9vw,56px)/1.06 "Baloo 2","Nunito",sans-serif;
+  letter-spacing:-.02em;text-wrap:balance;
+}
+.hero .lead{
+  margin:14px auto 0;max-width:44ch;
+  font-size:clamp(16px,4vw,19px);line-height:1.55;color:var(--soft);
+}
+
+/* Store CTA buttons */
+.cta-row{
+  display:flex;flex-direction:column;gap:12px;
+  max-width:340px;margin:26px auto 0;
+}
+@media (min-width:560px){
+  .cta-row{flex-direction:row;justify-content:center;max-width:none}
+}
+.store-btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:12px;
+  min-height:60px;padding:10px 22px;border-radius:18px;text-decoration:none;
+  background:var(--cta-bg);color:var(--cta-fg);border:1.5px solid transparent;
+  box-shadow:var(--shadow-cta);touch-action:manipulation;
+  transition:transform .16s ease,box-shadow .16s ease;
+}
+.store-btn svg{width:26px;height:26px;flex:0 0 auto}
+.store-btn .lbl{display:flex;flex-direction:column;text-align:left;line-height:1.15}
+.store-btn .sub{font-size:11.5px;font-weight:600;opacity:.76}
+.store-btn .main{font:800 17px/1.15 "Nunito",sans-serif;letter-spacing:-.01em}
+.store-btn:hover{transform:translateY(-2px)}
+.store-btn:active{transform:translateY(0) scale(.985)}
+.store-btn:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+
+/* Platform-aware primary store button (same pattern as Kadroo) */
+html.ios .btn-apple,html.android .btn-play{order:-1}
+html.ios .btn-play,html.android .btn-apple{
+  background:var(--card);color:var(--ink);border-color:var(--line-strong);
+  box-shadow:none;min-height:54px;
+}
+.cta-meta{margin:14px 0 0;font-size:13.5px;color:var(--soft);font-weight:600}
+.cta-meta span{display:inline-block;margin:0 6px;opacity:.45}
+
+/* Accessible Scroll-Snap Carousel */
+.carousel{position:relative;margin:40px auto 0;max-width:1060px}
+.carousel-controls{
+  position:absolute;inset:0 8px;z-index:2;pointer-events:none;
+  display:none;align-items:center;justify-content:space-between;
+}
+@media (min-width:720px){
+  .carousel-controls{display:flex}
+}
+.carousel-controls button{
+  pointer-events:auto;width:44px;height:44px;border-radius:999px;cursor:pointer;
+  border:1.5px solid var(--line-strong);background:var(--card);color:var(--ink);
+  box-shadow:var(--shadow-card);display:grid;place-items:center;
+  touch-action:manipulation;transition:transform .15s ease,opacity .15s ease;
+}
+.carousel-controls button:hover:not(:disabled){transform:scale(1.06)}
+.carousel-controls button:disabled{opacity:.35;cursor:not-allowed}
+.carousel-controls button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+
+.carousel-track{
+  display:flex;gap:16px;overflow-x:auto;
+  scroll-snap-type:x mandatory;
+  overscroll-behavior-x:contain;
+  padding:14px 20px 30px;scroll-padding:0 20px;
+  scrollbar-width:none;touch-action:manipulation;
+}
+@media (prefers-reduced-motion:no-preference){
+  .carousel-track{scroll-behavior:smooth}
+}
+.carousel-track::-webkit-scrollbar{display:none}
+.carousel-track:focus-visible{outline:3px solid var(--gold);outline-offset:4px;border-radius:20px}
+.carousel-track figure{
+  margin:0;flex:0 0 min(68vw,252px);scroll-snap-align:center;
+}
+.carousel-track img{
+  width:100%;border-radius:24px;box-shadow:var(--shadow-screen);
+  background:var(--card);border:1px solid var(--line);
+}
+.carousel-track figcaption{
+  margin-top:12px;font-size:14px;font-weight:700;color:var(--soft);text-align:center;
+}
+
+.carousel-markers{
+  display:flex;justify-content:center;align-items:center;gap:4px;margin-top:-6px;
+}
+.carousel-markers button{
+  position:relative;cursor:pointer;padding:0;
+  /* WCAG 2.5.8: >=24x24px target using transparent border + padding-box fill */
+  width:26px;height:26px;border:8px solid transparent;border-radius:999px;
+  background:var(--line-strong);background-clip:padding-box;
+  touch-action:manipulation;transition:width .18s ease,background-color .18s ease;
+}
+.carousel-markers button[aria-current="true"]{
+  /* WCAG 1.4.1: non-color affordance via wider pill + outline */
+  width:42px;background:var(--ink);
+  box-shadow:0 0 0 2px var(--gold);
+}
+.carousel-markers button:focus-visible{outline:3px solid var(--gold);outline-offset:1px}
+
+/* Features */
+.section{padding:52px 0 0}
+.eyebrow{
+  margin:0 0 8px;text-align:center;font-size:12.5px;font-weight:800;
+  letter-spacing:.12em;text-transform:uppercase;color:var(--meadow);
+}
+.section-title{
+  margin:0 auto;max-width:22ch;text-align:center;
+  font:800 clamp(26px,6.5vw,38px)/1.12 "Baloo 2","Nunito",sans-serif;
+  letter-spacing:-.015em;text-wrap:balance;
+}
+.features{
+  display:grid;gap:14px;margin:28px 0 0;padding:0;list-style:none;
+}
+@media (min-width:720px){
+  .features{grid-template-columns:repeat(2,1fr);gap:18px}
+}
+.feature{
+  padding:24px 22px;border-radius:24px;background:var(--card);
+  border:1px solid var(--line);box-shadow:var(--shadow-card);
+}
+.feat-icon{
+  display:grid;place-items:center;width:48px;height:48px;border-radius:15px;
+  background:var(--gold-bg);font-size:24px;
+}
+.feature h3{margin:16px 0 6px;font:800 19px/1.25 "Baloo 2","Nunito",sans-serif}
+.feature p{margin:0;color:var(--soft);font-size:15.5px;line-height:1.55}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0}
+.chip{
+  display:inline-flex;align-items:center;gap:6px;padding:4px 11px;border-radius:999px;
+  font-size:12.5px;font-weight:700;background:var(--meadow-bg);color:var(--meadow);
+  border:1px solid var(--meadow-line);
+}
+
+/* Closing Banner */
+.closing{
+  position:relative;overflow:hidden;margin:56px 0 0;padding:42px 22px 36px;
+  border-radius:30px;text-align:center;color:#FFF8EA;
+  background:linear-gradient(135deg,var(--banner-1) 0%,var(--banner-2) 100%);
+  box-shadow:0 30px 60px -30px rgba(58,42,18,.65);
+}
+.closing::before{
+  content:"";position:absolute;inset:-40% -15% auto auto;width:400px;height:400px;
+  background:radial-gradient(closest-side,rgba(245,184,61,.28),transparent);pointer-events:none;
+}
+.closing-mascot{width:96px;height:107px;margin:0 auto;filter:drop-shadow(0 12px 18px rgba(0,0,0,.35))}
+.closing h2{
+  position:relative;margin:14px auto 0;max-width:18ch;
+  font:800 clamp(28px,7vw,38px)/1.1 "Baloo 2","Nunito",sans-serif;text-wrap:balance;
+}
+.closing p{
+  position:relative;margin:10px auto 0;max-width:36ch;
+  color:rgba(255,248,234,.84);font-size:16px;
+}
+.closing .cta-row{position:relative;margin-top:26px}
+.closing .store-btn{background:#FFF8EA;color:#3A2A12;box-shadow:0 12px 24px -10px rgba(0,0,0,.45)}
+html.ios .closing .btn-play,html.android .closing .btn-apple{
+  background:rgba(255,248,234,.08);color:#FFF8EA;border-color:rgba(255,248,234,.35);
+}
+
+/* Footer */
+footer{
+  margin:48px 0 0;padding:26px 0 calc(36px + env(safe-area-inset-bottom));
+  border-top:1px solid var(--line);text-align:center;color:var(--soft);font-size:14px;
+}
+.footer-links{
+  display:flex;justify-content:center;flex-wrap:wrap;gap:4px 8px;margin:12px 0 0;
+}
+.footer-links a{
+  display:inline-flex;align-items:center;min-height:44px;padding:0 12px;
+  color:var(--ink);font-weight:700;text-decoration:none;border-radius:12px;
+}
+.footer-links a:hover{text-decoration:underline}
+.footer-links a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+</style>
+</head>
+<body>
+<div class="hero-bg">
+  <header>
+    <div class="wrap topbar">
+      <a class="brand" href="./">
+        <img src="assets/haybit.png" alt="Haybit icon" width="40" height="40">
+        <span class="brand-name">Haybit</span>
+      </a>
+      <div class="lang-switch" role="group" aria-label="Language">
+        <button type="button" data-set-lang="en" aria-pressed="true">EN</button>
+        <button type="button" data-set-lang="tr" aria-pressed="false">TR</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="wrap hero">
+      <span class="pill">
+        <span data-en>🦔 No broken streaks · Free to start</span>
+        <span data-tr>🦔 Kırılan seri yok · Ücretsiz başla</span>
+      </span>
+
+      <h1 data-en>Grow tiny habits in a cozy clay world</h1>
+      <h1 data-tr>Küçük alışkanlıklarla sıcacık bir vadi büyüt</h1>
+
+      <p class="lead" data-en>
+        Every habit hatches an adorable clay companion. Every to-do becomes a gentle morning order from Hazel the hedgehog — zero guilt if you need a rest day.
+      </p>
+      <p class="lead" data-tr>
+        Her alışkanlık sevimli bir kil dostu büyütür, her görev kirpi Fındık'ın getirdiği bir siparişe dönüşür. Dinlendiğin günler ilerlemeni asla silmez.
+      </p>
+
+      <div class="cta-row">
+        <a class="store-btn btn-apple" href="https://apps.apple.com/app/haybit-habits-to-do/id6819600318" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.37 12.69c-.03-2.66 2.17-3.95 2.27-4.01-1.24-1.81-3.16-2.06-3.84-2.09-1.63-.17-3.19.96-4.02.96-.83 0-2.11-.94-3.47-.91-1.78.03-3.43 1.04-4.35 2.63-1.86 3.22-.47 7.99 1.33 10.6.88 1.28 1.93 2.71 3.31 2.66 1.33-.05 1.83-.86 3.44-.86 1.61 0 2.06.86 3.46.83 1.43-.03 2.34-1.3 3.21-2.58 1.02-1.48 1.44-2.92 1.46-2.99-.03-.01-2.77-1.06-2.8-4.24zM13.73 4.84c.73-.89 1.23-2.12 1.09-3.34-1.05.04-2.33.7-3.09 1.58-.68.78-1.27 2.03-1.11 3.23 1.18.09 2.38-.59 3.11-1.47z"/></svg>
+          <span class="lbl">
+            <span class="sub" data-en>Download on the</span>
+            <span class="sub" data-tr>İndir:</span>
+            <span class="main">App Store</span>
+          </span>
+        </a>
+        <a class="store-btn btn-play" href="https://play.google.com/store/apps/details?id=app.haybit" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3.61 1.814L13.793 12 3.61 22.186a1.72 1.72 0 0 1-.61-1.32V3.134c0-.51.227-.987.61-1.32zm1.13-.762l11.49 6.53-2.437 2.437L4.74 1.052zm12.66 7.196l2.89 1.642c.947.538.947 1.682 0 2.22l-2.89 1.642-2.715-2.752 2.715-2.752zM4.74 22.948l9.053-8.967 2.437 2.437-11.49 6.53z"/></svg>
+          <span class="lbl">
+            <span class="sub" data-en>Get it on</span>
+            <span class="sub" data-tr>İndir:</span>
+            <span class="main">Google Play</span>
+          </span>
+        </a>
+      </div>
+
+      <p class="cta-meta">
+        <span data-en>Free to start</span><span data-tr>Ücretsiz başla</span>
+        <span>•</span>
+        <span data-en>Works offline</span><span data-tr>Çevrimdışı çalışır</span>
+        <span>•</span>
+        <span data-en>iOS &amp; Android</span><span data-tr>iOS &amp; Android</span>
+      </p>
+    </section>
+
+    <section class="carousel" aria-roledescription="carousel" aria-label="Haybit app screenshots">
+      <div class="carousel-controls">
+        <button type="button" data-direction="previous" aria-label="Previous screenshot">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+        </button>
+        <button type="button" data-direction="next" aria-label="Next screenshot">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
+        </button>
+      </div>
+
+      <div class="carousel-track" tabindex="0" role="group" aria-label="Screenshots">
+        <figure role="group" aria-roledescription="slide" aria-label="1 of 5" data-marker-name="Slide 1: Your cozy clay valley">
+          <picture>
+            <source srcset="assets/screen_01.webp" type="image/webp">
+            <img src="assets/screen_01.jpg" alt="Haybit cozy clay valley with habit companions" width="540" height="1174" fetchpriority="high" decoding="async">
+          </picture>
+          <figcaption><span data-en>Your cozy clay valley</span><span data-tr>Sıcacık kil vadin</span></figcaption>
+        </figure>
+
+        <figure role="group" aria-roledescription="slide" aria-label="2 of 5" data-marker-name="Slide 2: Check off habits and watch them grow">
+          <picture>
+            <source srcset="assets/screen_02.webp" type="image/webp">
+            <img src="assets/screen_02.jpg" alt="Today habit checklist and growing clay companions" width="540" height="1174" fetchpriority="low" loading="lazy" decoding="async">
+          </picture>
+          <figcaption><span data-en>Check off habits, watch them grow</span><span data-tr>Tamamla, dostların büyüsün</span></figcaption>
+        </figure>
+
+        <figure role="group" aria-roledescription="slide" aria-label="3 of 5" data-marker-name="Slide 3: Five cozy clay worlds">
+          <picture>
+            <source srcset="assets/screen_03.webp" type="image/webp">
+            <img src="assets/screen_03.jpg" alt="Five cozy worlds in Haybit: Vale, Winter, Ranch, Ocean and Space" width="540" height="1174" fetchpriority="low" loading="lazy" decoding="async">
+          </picture>
+          <figcaption><span data-en>Five handcrafted clay worlds</span><span data-tr>Beş el yapımı kil diyarı</span></figcaption>
+        </figure>
+
+        <figure role="group" aria-roledescription="slide" aria-label="4 of 5" data-marker-name="Slide 4: Ocean Isle">
+          <picture>
+            <source srcset="assets/screen_04.webp" type="image/webp">
+            <img src="assets/screen_04.jpg" alt="Ocean Isle world with seals, penguins and sea friends" width="540" height="1174" fetchpriority="low" loading="lazy" decoding="async">
+          </picture>
+          <figcaption><span data-en>Explore Ocean Isle</span><span data-tr>Okyanus Adası'nı keşfet</span></figcaption>
+        </figure>
+
+        <figure role="group" aria-roledescription="slide" aria-label="5 of 5" data-marker-name="Slide 5: Star Colony">
+          <picture>
+            <source srcset="assets/screen_05.webp" type="image/webp">
+            <img src="assets/screen_05.jpg" alt="Star Colony world with cosmic habit companions" width="540" height="1174" fetchpriority="low" loading="lazy" decoding="async">
+          </picture>
+          <figcaption><span data-en>New friends in Star Colony</span><span data-tr>Yıldız Kolonisi'nde yeni dostlar</span></figcaption>
+        </figure>
+      </div>
+
+      <p class="sr-only" role="status" aria-live="polite"></p>
+      <nav class="carousel-markers" aria-label="Choose a screenshot"></nav>
+    </section>
+
+    <section class="wrap section">
+      <p class="eyebrow" data-en>BUILT FOR TIRED BRAINS</p>
+      <p class="eyebrow" data-tr>SUÇLULUK YOK, BASKI YOK</p>
+      <h2 class="section-title" data-en>A habit tracker that never punishes you for resting</h2>
+      <h2 class="section-title" data-tr>Dinlendiğin günler seni cezalandırmayan alışkanlık takibi</h2>
+
+      <ul class="features">
+        <li class="feature">
+          <div class="feat-icon" aria-hidden="true">💛</div>
+          <h3 data-en>Total progress, zero broken streaks</h3>
+          <h3 data-tr>Toplam emek, kırılmayan ilerleme</h3>
+          <p data-en>Missing a day never resets your companions to zero. They simply take a cozy nap until you come back.</p>
+          <p data-tr>Bir gün kaçırdığında seviyen sıfırlanmaz; dostların sen dönene kadar ahırda tatlı tatlı dinlenir.</p>
+          <div class="chips">
+            <span class="chip" data-en>Weekly rest token</span><span class="chip" data-tr>Haftalık dinlenme jetonu</span>
+            <span class="chip" data-en>Vacation mode</span><span class="chip" data-tr>Tatil modu</span>
+          </div>
+        </li>
+
+        <li class="feature">
+          <div class="feat-icon" aria-hidden="true">🐑</div>
+          <h3 data-en>Watch tiny habits grow into friends</h3>
+          <h3 data-tr>Küçük alışkanlıklar sevimli dostlara dönüşür</h3>
+          <p data-en>From egg to baby, young, adult, and crowned master — every check-in brings your little clay world to life.</p>
+          <p data-tr>Yumurtadan yavruya, yetişkinden altın taçlı ustaya — her tamamlama kil vadini canlandırır.</p>
+        </li>
+
+        <li class="feature">
+          <div class="feat-icon" aria-hidden="true">💌</div>
+          <h3 data-en>Gentle morning letters &amp; smart to-dos</h3>
+          <h3 data-tr>Sabah mektubu ve akıllı görev listesi</h3>
+          <p data-en>Start each day with a calm note from Hazel the hedgehog. Type tasks naturally like "Call dentist tomorrow 2pm".</p>
+          <p data-tr>Güne kirpi Fındık'ın sakin sabah mektubuyla başla. "Yarın 14:30 raporu gönder" yaz, tarih ve saat kendiliğinden ayrılsın.</p>
+        </li>
+
+        <li class="feature">
+          <div class="feat-icon" aria-hidden="true">🌿</div>
+          <h3 data-en>Playful or Plain Mode — your choice</h3>
+          <h3 data-tr>Oyunlu ya da Sade Mod — karar senin</h3>
+          <p data-en>Want a calm minimal checklist on busy days? Switch to Plain Mode anytime without losing a single habit or friend.</p>
+          <p data-tr>Yoğun günlerde sade bir liste mi istersin? Tek dokunuşla Sade Mod'a geç, hiçbir ilerlemeni kaybetme.</p>
+        </li>
+      </ul>
+    </section>
+
+    <div class="wrap">
+      <section class="closing">
+        <picture>
+          <source srcset="assets/hazel.webp" type="image/webp">
+          <img class="closing-mascot" src="assets/hazel.png" alt="Hazel the hedgehog waving" width="288" height="320" loading="lazy" decoding="async">
+        </picture>
+        <h2 data-en>Start with just one tiny habit today</h2>
+        <h2 data-tr>Bugün tek bir küçük alışkanlıkla başla</h2>
+        <p data-en>Free to start on iPhone and Android. Offline-friendly, private, and calm by design.</p>
+        <p data-tr>iPhone ve Android'de ücretsiz başla. Çevrimdışı çalışır, gizliliğine saygılıdır.</p>
+        <div class="cta-row">
+          <a class="store-btn btn-apple" href="https://apps.apple.com/app/haybit-habits-to-do/id6819600318" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.37 12.69c-.03-2.66 2.17-3.95 2.27-4.01-1.24-1.81-3.16-2.06-3.84-2.09-1.63-.17-3.19.96-4.02.96-.83 0-2.11-.94-3.47-.91-1.78.03-3.43 1.04-4.35 2.63-1.86 3.22-.47 7.99 1.33 10.6.88 1.28 1.93 2.71 3.31 2.66 1.33-.05 1.83-.86 3.44-.86 1.61 0 2.06.86 3.46.83 1.43-.03 2.34-1.3 3.21-2.58 1.02-1.48 1.44-2.92 1.46-2.99-.03-.01-2.77-1.06-2.8-4.24zM13.73 4.84c.73-.89 1.23-2.12 1.09-3.34-1.05.04-2.33.7-3.09 1.58-.68.78-1.27 2.03-1.11 3.23 1.18.09 2.38-.59 3.11-1.47z"/></svg>
+            <span class="lbl">
+              <span class="sub" data-en>Download on the</span>
+              <span class="sub" data-tr>İndir:</span>
+              <span class="main">App Store</span>
+            </span>
+          </a>
+          <a class="store-btn btn-play" href="https://play.google.com/store/apps/details?id=app.haybit" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3.61 1.814L13.793 12 3.61 22.186a1.72 1.72 0 0 1-.61-1.32V3.134c0-.51.227-.987.61-1.32zm1.13-.762l11.49 6.53-2.437 2.437L4.74 1.052zm12.66 7.196l2.89 1.642c.947.538.947 1.682 0 2.22l-2.89 1.642-2.715-2.752 2.715-2.752zM4.74 22.948l9.053-8.967 2.437 2.437-11.49 6.53z"/></svg>
+            <span class="lbl">
+              <span class="sub" data-en>Get it on</span>
+              <span class="sub" data-tr>İndir:</span>
+              <span class="main">Google Play</span>
+            </span>
+          </a>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <p data-en>Made with warmth by the Haybit team · Follow daily gentle habits at <a href="https://www.instagram.com/cozyhabits.daily/" rel="noopener">@cozyhabits.daily</a></p>
+      <p data-tr>Haybit ekibi tarafından sevgiyle yapıldı · Günlük sakin alışkanlıklar için <a href="https://www.instagram.com/cozyhabits.daily/" rel="noopener">@cozyhabits.daily</a></p>
+      <nav class="footer-links" aria-label="Legal and support">
+        <a href="privacy.html">Privacy</a>
+        <a href="terms.html">Terms</a>
+        <a href="kvkk.html">KVKK</a>
+        <a href="support.html">Support</a>
+        <a href="delete-account.html">Delete Account</a>
+      </nav>
+    </div>
+  </footer>
+</div>
+
+<script type="module">
+// Language switcher
+const root = document.documentElement;
+const langButtons = document.querySelectorAll('[data-set-lang]');
+function setLang(lang) {
+  root.dataset.lang = lang;
+  root.lang = lang;
+  langButtons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.setLang === lang)));
+}
+setLang(root.dataset.lang || 'en');
+langButtons.forEach((b) => b.addEventListener('click', () => setLang(b.dataset.setLang)));
+
+// Accessible scroll-snap carousel (finite controls, live markers, scrollend + fallback)
+const carousel = document.querySelector('.carousel');
+const track = carousel.querySelector('.carousel-track');
+const slides = Array.from(track.children);
+const prevBtn = carousel.querySelector('[data-direction="previous"]');
+const nextBtn = carousel.querySelector('[data-direction="next"]');
+const markersNav = carousel.querySelector('.carousel-markers');
+const statusEl = carousel.querySelector('[role="status"]');
+
+const markers = slides.map((slide, idx) => {
+  const btn = document.createElement('button');
+  btn.type = 'button';
+  btn.setAttribute('aria-label', slide.dataset.markerName || `Go to slide ${idx + 1}`);
+  btn.addEventListener('click', () => scrollToSlide(idx));
+  markersNav.appendChild(btn);
+  return btn;
+});
+
+let settledIndex = 0;
+let pendingIndex = null;
+let rafId = 0;
+let settleTimer = 0;
+
+function nearestIndex() {
+  const trackCenter = track.scrollLeft + track.clientWidth / 2;
+  let best = 0;
+  let bestDist = Infinity;
+  slides.forEach((slide, i) => {
+    const center = slide.offsetLeft + slide.offsetWidth / 2;
+    const dist = Math.abs(center - trackCenter);
+    if (dist < bestDist) {
+      bestDist = dist;
+      best = i;
+    }
+  });
+  return best;
+}
+
+function updateMarker(activeIdx) {
+  markers.forEach((m, i) => {
+    const isCurrent = i === activeIdx;
+    if (m.getAttribute('aria-current') !== (isCurrent ? 'true' : null)) {
+      if (isCurrent) m.setAttribute('aria-current', 'true');
+      else m.removeAttribute('aria-current');
+    }
+  });
+}
+
+function updateButtons(idx) {
+  const prevWasFocused = document.activeElement === prevBtn;
+  const nextWasFocused = document.activeElement === nextBtn;
+  prevBtn.disabled = idx <= 0;
+  nextBtn.disabled = idx >= slides.length - 1;
+  if (prevBtn.disabled && prevWasFocused) nextBtn.focus();
+  if (nextBtn.disabled && nextWasFocused) prevBtn.focus();
+}
+
+function scrollToSlide(idx) {
+  const clamped = Math.max(0, Math.min(slides.length - 1, idx));
+  pendingIndex = clamped;
+  updateMarker(clamped);
+  const slide = slides[clamped];
+  const targetLeft = slide.offsetLeft + slide.offsetWidth / 2 - track.clientWidth / 2;
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  track.scrollTo({ left: targetLeft, behavior: reduced ? 'auto' : 'smooth' });
+}
+
+function onSettled(announce) {
+  const idx = nearestIndex();
+  pendingIndex = null;
+  updateMarker(idx);
+  updateButtons(idx);
+  if (announce && idx !== settledIndex) {
+    statusEl.textContent = `Slide ${idx + 1} of ${slides.length}`;
+  }
+  settledIndex = idx;
+}
+
+prevBtn.addEventListener('click', () => {
+  const base = pendingIndex ?? nearestIndex();
+  scrollToSlide(base - 1);
+});
+nextBtn.addEventListener('click', () => {
+  const base = pendingIndex ?? nearestIndex();
+  scrollToSlide(base + 1);
+});
+
+const supportsScrollEnd = 'onscrollend' in window;
+track.addEventListener('scroll', () => {
+  if (pendingIndex === null && !rafId) {
+    rafId = requestAnimationFrame(() => {
+      rafId = 0;
+      updateMarker(nearestIndex());
+    });
+  }
+  if (!supportsScrollEnd) {
+    clearTimeout(settleTimer);
+    settleTimer = setTimeout(() => onSettled(true), 120);
+  }
+}, { passive: true });
+
+if (supportsScrollEnd) {
+  track.addEventListener('scrollend', () => onSettled(true));
+}
+
+// Initial sync (silent status region)
+onSettled(false);
+</script>
+</body>
+</html>

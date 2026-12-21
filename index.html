@@ -3,40 +3,38 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Haybit — Cozy Habits &amp; To-Do Companion</title>
-<meta name="description" content="Turn tiny daily habits into growing clay friends. No broken streaks, no guilt — just cozy daily progress on iOS &amp; Android.">
+<title>Haybit: Cozy Habit Tracker &amp; To-Do List, No Streak Guilt</title>
+<meta name="description" content="A cozy habit tracker and to-do list where every habit grows into a little friend. Miss a day and nothing resets. Free to start on iPhone and Android.">
 <meta name="theme-color" content="#FFF8EA" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#18130E" media="(prefers-color-scheme: dark)">
 <meta name="color-scheme" content="light dark">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Haybit">
-<meta property="og:title" content="Haybit — Cozy Habits &amp; To-Do (No Streaks, No Guilt)">
-<meta property="og:description" content="Turn tiny daily habits into growing clay friends. Missing a day never wipes your progress. Free to start on iOS &amp; Android.">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Haybit: Cozy Habit Tracker &amp; To-Do List, No Streak Guilt">
+<meta property="og:description" content="A cozy habit tracker and to-do list where every habit grows into a little friend. Miss a day and nothing resets. Free to start on iPhone and Android.">
 <meta property="og:url" content="https://haybitapp.github.io/">
 <meta property="og:image" content="https://haybitapp.github.io/assets/haybit.png">
 <meta property="og:image:width" content="512">
 <meta property="og:image:height" content="512">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="Haybit — Cozy Habits &amp; To-Do">
-<meta name="twitter:description" content="Grow tiny clay friends with every habit. Zero broken streaks, zero guilt. Free on iOS &amp; Android.">
+<meta name="twitter:title" content="Haybit: Cozy Habit Tracker &amp; To-Do List, No Streak Guilt">
+<meta name="twitter:description" content="A cozy habit tracker and to-do list where every habit grows into a little friend. Miss a day and nothing resets. Free to start on iPhone and Android.">
 <meta name="twitter:image" content="https://haybitapp.github.io/assets/haybit.png">
 <link rel="canonical" href="https://haybitapp.github.io/">
+<link rel="alternate" hreflang="en" href="https://haybitapp.github.io/">
+<link rel="alternate" hreflang="tr" href="https://haybitapp.github.io/tr/">
+<link rel="alternate" hreflang="x-default" href="https://haybitapp.github.io/">
+<meta name="apple-itunes-app" content="app-id=6819600318">
 <link rel="icon" href="assets/haybit.png">
 <link rel="apple-touch-icon" href="assets/haybit.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
 <script>
-(function(){
-  var ua = navigator.userAgent || "", d = document.documentElement;
-  var ios = /iPhone|iPad|iPod/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
-  d.classList.add(ios ? "ios" : (/Android/i.test(ua) ? "android" : "desktop"));
-  var q = new URLSearchParams(location.search).get("lang");
-  var nav = (navigator.language || "en").toLowerCase();
-  var lang = (q === "tr" || q === "en") ? q : (nav.indexOf("tr") === 0 ? "tr" : "en");
-  d.dataset.lang = lang;
-  d.lang = lang;
-})();
+(function(){var u=navigator.userAgent||"",d=document.documentElement;
+var ios=/iPhone|iPad|iPod/i.test(u)||(/Macintosh/.test(u)&&navigator.maxTouchPoints>1);
+d.classList.add(ios?"ios":(/Android/i.test(u)?"android":"desktop"));if(new URLSearchParams(location.search).get("lang")==="tr")location.replace("tr/");})();
 </script>
 <style>
 :root{
@@ -81,10 +79,6 @@ a{color:inherit}
   overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0;
 }
 
-/* Language visibility */
-html[data-lang="en"] [data-tr]{display:none !important}
-html[data-lang="tr"] [data-en]{display:none !important}
-
 /* Ambient warm glow */
 .hero-bg{
   position:relative;
@@ -103,16 +97,17 @@ header{padding:16px 0 6px}
   display:inline-flex;padding:3px;border-radius:999px;
   background:var(--card);border:1px solid var(--line);
 }
-.lang-switch button{
+.lang-switch a{
+  display:grid;place-items:center;text-decoration:none;
   border:0;background:transparent;color:var(--soft);cursor:pointer;
   font:700 13px/1 "Nunito",sans-serif;padding:7px 12px;border-radius:999px;
   min-width:40px;min-height:32px;touch-action:manipulation;
 }
-.lang-switch button[aria-pressed="true"]{background:var(--gold-bg);color:var(--gold-ink)}
-.lang-switch button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.lang-switch a[aria-current]{background:var(--gold-bg);color:var(--gold-ink)}
+.lang-switch a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 
 /* Hero */
-.hero{padding:28px 0 12px;text-align:center}
+.hero{padding-top:28px;padding-bottom:12px;text-align:center}
 .pill{
   display:inline-flex;align-items:center;gap:7px;padding:6px 14px;border-radius:999px;
   background:var(--meadow-bg);color:var(--meadow);border:1px solid var(--meadow-line);
@@ -220,7 +215,7 @@ html.ios .btn-play,html.android .btn-apple{
 .carousel-markers button:focus-visible{outline:3px solid var(--gold);outline-offset:1px}
 
 /* Features */
-.section{padding:52px 0 0}
+.section{padding-top:52px}
 .eyebrow{
   margin:0 0 8px;text-align:center;font-size:12.5px;font-weight:800;
   letter-spacing:.12em;text-transform:uppercase;color:var(--meadow);
@@ -252,6 +247,8 @@ html.ios .btn-play,html.android .btn-apple{
   font-size:12.5px;font-weight:700;background:var(--meadow-bg);color:var(--meadow);
   border:1px solid var(--meadow-line);
 }
+
+.feature h3 a{text-decoration-color:var(--gold);text-decoration-thickness:2px;text-underline-offset:3px}
 
 /* Closing Banner */
 .closing{
@@ -294,6 +291,7 @@ footer{
 .footer-links a:hover{text-decoration:underline}
 .footer-links a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 </style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "Haybit", "url": "https://haybitapp.github.io/"}</script>
 </head>
 <body>
 <div class="hero-bg">
@@ -303,56 +301,46 @@ footer{
         <img src="assets/haybit.png" alt="Haybit icon" width="40" height="40">
         <span class="brand-name">Haybit</span>
       </a>
-      <div class="lang-switch" role="group" aria-label="Language">
-        <button type="button" data-set-lang="en" aria-pressed="true">EN</button>
-        <button type="button" data-set-lang="tr" aria-pressed="false">TR</button>
-      </div>
+      <nav class="lang-switch" aria-label="Language">
+        <a href="./" hreflang="en" lang="en" aria-current="page">EN</a>
+        <a href="tr/" hreflang="tr" lang="tr">TR</a>
+      </nav>
     </div>
   </header>
 
   <main>
     <section class="wrap hero">
       <span class="pill">
-        <span data-en>🦔 No broken streaks · Free to start</span>
-        <span data-tr>🦔 Kırılan seri yok · Ücretsiz başla</span>
+        <span>🦔 No broken streaks · Free to start</span>
       </span>
 
-      <h1 data-en>Grow tiny habits in a cozy clay world</h1>
-      <h1 data-tr>Küçük alışkanlıklarla sıcacık bir vadi büyüt</h1>
+      <h1>The habit tracker that grows little friends</h1>
 
-      <p class="lead" data-en>
+      <p class="lead">
         Every habit hatches an adorable clay companion. Every to-do becomes a gentle morning order from Hazel the hedgehog — zero guilt if you need a rest day.
-      </p>
-      <p class="lead" data-tr>
-        Her alışkanlık sevimli bir kil dostu büyütür, her görev kirpi Fındık'ın getirdiği bir siparişe dönüşür. Dinlendiğin günler ilerlemeni asla silmez.
       </p>
 
       <div class="cta-row">
-        <a class="store-btn btn-apple" href="https://apps.apple.com/app/haybit-habits-to-do/id6819600318" rel="noopener">
+        <a class="store-btn btn-apple" href="https://apps.apple.com/app/id6819600318" rel="noopener">
           <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.37 12.69c-.03-2.66 2.17-3.95 2.27-4.01-1.24-1.81-3.16-2.06-3.84-2.09-1.63-.17-3.19.96-4.02.96-.83 0-2.11-.94-3.47-.91-1.78.03-3.43 1.04-4.35 2.63-1.86 3.22-.47 7.99 1.33 10.6.88 1.28 1.93 2.71 3.31 2.66 1.33-.05 1.83-.86 3.44-.86 1.61 0 2.06.86 3.46.83 1.43-.03 2.34-1.3 3.21-2.58 1.02-1.48 1.44-2.92 1.46-2.99-.03-.01-2.77-1.06-2.8-4.24zM13.73 4.84c.73-.89 1.23-2.12 1.09-3.34-1.05.04-2.33.7-3.09 1.58-.68.78-1.27 2.03-1.11 3.23 1.18.09 2.38-.59 3.11-1.47z"/></svg>
           <span class="lbl">
-            <span class="sub" data-en>Download on the</span>
-            <span class="sub" data-tr>İndir:</span>
+            <span class="sub">Download on the</span>
             <span class="main">App Store</span>
           </span>
         </a>
         <a class="store-btn btn-play" href="https://play.google.com/store/apps/details?id=app.haybit" rel="noopener">
           <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3.61 1.814L13.793 12 3.61 22.186a1.72 1.72 0 0 1-.61-1.32V3.134c0-.51.227-.987.61-1.32zm1.13-.762l11.49 6.53-2.437 2.437L4.74 1.052zm12.66 7.196l2.89 1.642c.947.538.947 1.682 0 2.22l-2.89 1.642-2.715-2.752 2.715-2.752zM4.74 22.948l9.053-8.967 2.437 2.437-11.49 6.53z"/></svg>
           <span class="lbl">
-            <span class="sub" data-en>Get it on</span>
-            <span class="sub" data-tr>İndir:</span>
+            <span class="sub">Get it on</span>
             <span class="main">Google Play</span>
           </span>
         </a>
       </div>
 
       <p class="cta-meta">
-        <span data-en>Free to start</span><span data-tr>Ücretsiz başla</span>
-        <span>•</span>
-        <span data-en>Works offline</span><span data-tr>Çevrimdışı çalışır</span>
-        <span>•</span>
-        <span data-en>iOS &amp; Android</span><span data-tr>iOS &amp; Android</span>
-      </p>
+        <span>Free to start</span>        <span>•</span>
+        <span>Works offline</span>        <span>•</span>
+        <span>iOS &amp; Android</span>      </p>
     </section>
 
     <section class="carousel" aria-roledescription="carousel" aria-label="Haybit app screenshots">
@@ -371,7 +359,7 @@ footer{
             <source srcset="assets/screen_01.webp" type="image/webp">
             <img src="assets/screen_01.jpg" alt="Haybit cozy clay valley with habit companions" width="540" height="1174" fetchpriority="high" decoding="async">
           </picture>
-          <figcaption><span data-en>Your cozy clay valley</span><span data-tr>Sıcacık kil vadin</span></figcaption>
+          <figcaption><span>Your cozy clay valley</span></figcaption>
         </figure>
 
         <figure role="group" aria-roledescription="slide" aria-label="2 of 5" data-marker-name="Slide 2: Check off habits and watch them grow">
@@ -379,7 +367,7 @@ footer{
             <source srcset="assets/screen_02.webp" type="image/webp">
             <img src="assets/screen_02.jpg" alt="Today habit checklist and growing clay companions" width="540" height="1174" fetchpriority="low" loading="lazy" decoding="async">
           </picture>
-          <figcaption><span data-en>Check off habits, watch them grow</span><span data-tr>Tamamla, dostların büyüsün</span></figcaption>
+          <figcaption><span>Check off habits, watch them grow</span></figcaption>
         </figure>
 
         <figure role="group" aria-roledescription="slide" aria-label="3 of 5" data-marker-name="Slide 3: Five cozy clay worlds">
@@ -387,7 +375,7 @@ footer{
             <source srcset="assets/screen_03.webp" type="image/webp">
             <img src="assets/screen_03.jpg" alt="Five cozy worlds in Haybit: Vale, Winter, Ranch, Ocean and Space" width="540" height="1174" fetchpriority="low" loading="lazy" decoding="async">
           </picture>
-          <figcaption><span data-en>Five handcrafted clay worlds</span><span data-tr>Beş el yapımı kil diyarı</span></figcaption>
+          <figcaption><span>Five handcrafted clay worlds</span></figcaption>
         </figure>
 
         <figure role="group" aria-roledescription="slide" aria-label="4 of 5" data-marker-name="Slide 4: Ocean Isle">
@@ -395,7 +383,7 @@ footer{
             <source srcset="assets/screen_04.webp" type="image/webp">
             <img src="assets/screen_04.jpg" alt="Ocean Isle world with seals, penguins and sea friends" width="540" height="1174" fetchpriority="low" loading="lazy" decoding="async">
           </picture>
-          <figcaption><span data-en>Explore Ocean Isle</span><span data-tr>Okyanus Adası'nı keşfet</span></figcaption>
+          <figcaption><span>Explore Ocean Isle</span></figcaption>
         </figure>
 
         <figure role="group" aria-roledescription="slide" aria-label="5 of 5" data-marker-name="Slide 5: Star Colony">
@@ -403,7 +391,7 @@ footer{
             <source srcset="assets/screen_05.webp" type="image/webp">
             <img src="assets/screen_05.jpg" alt="Star Colony world with cosmic habit companions" width="540" height="1174" fetchpriority="low" loading="lazy" decoding="async">
           </picture>
-          <figcaption><span data-en>New friends in Star Colony</span><span data-tr>Yıldız Kolonisi'nde yeni dostlar</span></figcaption>
+          <figcaption><span>New friends in Star Colony</span></figcaption>
         </figure>
       </div>
 
@@ -412,48 +400,60 @@ footer{
     </section>
 
     <section class="wrap section">
-      <p class="eyebrow" data-en>BUILT FOR TIRED BRAINS</p>
-      <p class="eyebrow" data-tr>SUÇLULUK YOK, BASKI YOK</p>
-      <h2 class="section-title" data-en>A habit tracker that never punishes you for resting</h2>
-      <h2 class="section-title" data-tr>Dinlendiğin günler seni cezalandırmayan alışkanlık takibi</h2>
+      <p class="eyebrow">BUILT FOR TIRED BRAINS</p>
+      <h2 class="section-title">A habit tracker that never punishes you for resting</h2>
 
       <ul class="features">
         <li class="feature">
           <div class="feat-icon" aria-hidden="true">💛</div>
-          <h3 data-en>Total progress, zero broken streaks</h3>
-          <h3 data-tr>Toplam emek, kırılmayan ilerleme</h3>
-          <p data-en>Missing a day never resets your companions to zero. They simply take a cozy nap until you come back.</p>
-          <p data-tr>Bir gün kaçırdığında seviyen sıfırlanmaz; dostların sen dönene kadar ahırda tatlı tatlı dinlenir.</p>
+          <h3>Total progress, zero broken streaks</h3>
+          <p>Missing a day never resets your companions to zero. They simply take a cozy nap until you come back.</p>
           <div class="chips">
-            <span class="chip" data-en>Weekly rest token</span><span class="chip" data-tr>Haftalık dinlenme jetonu</span>
-            <span class="chip" data-en>Vacation mode</span><span class="chip" data-tr>Tatil modu</span>
-          </div>
+            <span class="chip">Weekly rest token</span>            <span class="chip">Vacation mode</span>          </div>
         </li>
 
         <li class="feature">
           <div class="feat-icon" aria-hidden="true">🐑</div>
-          <h3 data-en>Watch tiny habits grow into friends</h3>
-          <h3 data-tr>Küçük alışkanlıklar sevimli dostlara dönüşür</h3>
-          <p data-en>From egg to baby, young, adult, and crowned master — every check-in brings your little clay world to life.</p>
-          <p data-tr>Yumurtadan yavruya, yetişkinden altın taçlı ustaya — her tamamlama kil vadini canlandırır.</p>
+          <h3>Watch tiny habits grow into friends</h3>
+          <p>From egg to baby, young, adult, and crowned master — every check-in brings your little clay world to life.</p>
         </li>
 
         <li class="feature">
           <div class="feat-icon" aria-hidden="true">💌</div>
-          <h3 data-en>Gentle morning letters &amp; smart to-dos</h3>
-          <h3 data-tr>Sabah mektubu ve akıllı görev listesi</h3>
-          <p data-en>Start each day with a calm note from Hazel the hedgehog. Type tasks naturally like "Call dentist tomorrow 2pm".</p>
-          <p data-tr>Güne kirpi Fındık'ın sakin sabah mektubuyla başla. "Yarın 14:30 raporu gönder" yaz, tarih ve saat kendiliğinden ayrılsın.</p>
+          <h3>Gentle morning letters &amp; smart to-dos</h3>
+          <p>Start each day with a calm note from Hazel the hedgehog. Type tasks naturally like "Call dentist tomorrow 2pm".</p>
         </li>
 
         <li class="feature">
           <div class="feat-icon" aria-hidden="true">🌿</div>
-          <h3 data-en>Playful or Plain Mode — your choice</h3>
-          <h3 data-tr>Oyunlu ya da Sade Mod — karar senin</h3>
-          <p data-en>Want a calm minimal checklist on busy days? Switch to Plain Mode anytime without losing a single habit or friend.</p>
-          <p data-tr>Yoğun günlerde sade bir liste mi istersin? Tek dokunuşla Sade Mod'a geç, hiçbir ilerlemeni kaybetme.</p>
+          <h3>Playful or Plain Mode — your choice</h3>
+          <p>Want a calm minimal checklist on busy days? Switch to Plain Mode anytime without losing a single habit or friend.</p>
         </li>
       </ul>
+    </section>
+
+    <section class="wrap section">
+      <p class="eyebrow">From the blog</p>
+      <h2 class="section-title">Small guides for tonight</h2>
+      <ul class="features">
+        <li class="feature">
+          <h3 style="margin-top:0"><a href="habit-tracker-without-streaks/">Habit tracking without streaks</a></h3>
+          <p>What to count instead, so one missed day does not end the whole thing.</p>
+        </li>
+        <li class="feature">
+          <h3 style="margin-top:0"><a href="printable-habit-tracker/">Printable 66-day habit tracker</a></h3>
+          <p>A free PDF with no dates and no chain to break. A4 and US Letter.</p>
+        </li>
+        <li class="feature">
+          <h3 style="margin-top:0"><a href="blog/cozy-evening-routine/">A cozy evening routine</a></h3>
+          <p>Pick by the energy you have left: 5, 15 or 30 minutes.</p>
+        </li>
+        <li class="feature">
+          <h3 style="margin-top:0"><a href="blog/how-long-to-form-a-habit/">How long a habit really takes</a></h3>
+          <p>Where 21 days came from, and what the studies found.</p>
+        </li>
+      </ul>
+      <p style="text-align:center;margin:22px 0 0;font-weight:800"><a href="blog/">All posts</a></p>
     </section>
 
     <div class="wrap">
@@ -462,24 +462,20 @@ footer{
           <source srcset="assets/hazel.webp" type="image/webp">
           <img class="closing-mascot" src="assets/hazel.png" alt="Hazel the hedgehog waving" width="288" height="320" loading="lazy" decoding="async">
         </picture>
-        <h2 data-en>Start with just one tiny habit today</h2>
-        <h2 data-tr>Bugün tek bir küçük alışkanlıkla başla</h2>
-        <p data-en>Free to start on iPhone and Android. Offline-friendly, private, and calm by design.</p>
-        <p data-tr>iPhone ve Android'de ücretsiz başla. Çevrimdışı çalışır, gizliliğine saygılıdır.</p>
+        <h2>Start with just one tiny habit today</h2>
+        <p>Free to start on iPhone and Android. Offline-friendly, private, and calm by design.</p>
         <div class="cta-row">
-          <a class="store-btn btn-apple" href="https://apps.apple.com/app/haybit-habits-to-do/id6819600318" rel="noopener">
+          <a class="store-btn btn-apple" href="https://apps.apple.com/app/id6819600318" rel="noopener">
             <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.37 12.69c-.03-2.66 2.17-3.95 2.27-4.01-1.24-1.81-3.16-2.06-3.84-2.09-1.63-.17-3.19.96-4.02.96-.83 0-2.11-.94-3.47-.91-1.78.03-3.43 1.04-4.35 2.63-1.86 3.22-.47 7.99 1.33 10.6.88 1.28 1.93 2.71 3.31 2.66 1.33-.05 1.83-.86 3.44-.86 1.61 0 2.06.86 3.46.83 1.43-.03 2.34-1.3 3.21-2.58 1.02-1.48 1.44-2.92 1.46-2.99-.03-.01-2.77-1.06-2.8-4.24zM13.73 4.84c.73-.89 1.23-2.12 1.09-3.34-1.05.04-2.33.7-3.09 1.58-.68.78-1.27 2.03-1.11 3.23 1.18.09 2.38-.59 3.11-1.47z"/></svg>
             <span class="lbl">
-              <span class="sub" data-en>Download on the</span>
-              <span class="sub" data-tr>İndir:</span>
+              <span class="sub">Download on the</span>
               <span class="main">App Store</span>
             </span>
           </a>
           <a class="store-btn btn-play" href="https://play.google.com/store/apps/details?id=app.haybit" rel="noopener">
             <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3.61 1.814L13.793 12 3.61 22.186a1.72 1.72 0 0 1-.61-1.32V3.134c0-.51.227-.987.61-1.32zm1.13-.762l11.49 6.53-2.437 2.437L4.74 1.052zm12.66 7.196l2.89 1.642c.947.538.947 1.682 0 2.22l-2.89 1.642-2.715-2.752 2.715-2.752zM4.74 22.948l9.053-8.967 2.437 2.437-11.49 6.53z"/></svg>
             <span class="lbl">
-              <span class="sub" data-en>Get it on</span>
-              <span class="sub" data-tr>İndir:</span>
+              <span class="sub">Get it on</span>
               <span class="main">Google Play</span>
             </span>
           </a>
@@ -490,9 +486,9 @@ footer{
 
   <footer>
     <div class="wrap">
-      <p data-en>Made with warmth by the Haybit team · Follow daily gentle habits at <a href="https://www.instagram.com/cozyhabits.daily/" rel="noopener">@cozyhabits.daily</a></p>
-      <p data-tr>Haybit ekibi tarafından sevgiyle yapıldı · Günlük sakin alışkanlıklar için <a href="https://www.instagram.com/cozyhabits.daily/" rel="noopener">@cozyhabits.daily</a></p>
+      <p>Made with warmth by the Haybit team · Follow daily gentle habits at <a href="https://www.instagram.com/cozyhabits.daily/" rel="noopener">@cozyhabits.daily</a></p>
       <nav class="footer-links" aria-label="Legal and support">
+        <a href="blog/">Blog</a>
         <a href="privacy.html">Privacy</a>
         <a href="terms.html">Terms</a>
         <a href="kvkk.html">KVKK</a>
@@ -504,17 +500,6 @@ footer{
 </div>
 
 <script type="module">
-// Language switcher
-const root = document.documentElement;
-const langButtons = document.querySelectorAll('[data-set-lang]');
-function setLang(lang) {
-  root.dataset.lang = lang;
-  root.lang = lang;
-  langButtons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.setLang === lang)));
-}
-setLang(root.dataset.lang || 'en');
-langButtons.forEach((b) => b.addEventListener('click', () => setLang(b.dataset.setLang)));
-
 // Accessible scroll-snap carousel (finite controls, live markers, scrollend + fallback)
 const carousel = document.querySelector('.carousel');
 const track = carousel.querySelector('.carousel-track');

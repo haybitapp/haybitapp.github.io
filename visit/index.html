@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>A little pet is at your door | Haybit</title>
+<meta name="description" content="Someone sent their pixel pet to visit you. Open the door and it walks around your room for a day.">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta property="og:title" content="A little pet is at your door">
+<meta property="og:description" content="Open the door and it walks around your room for a day.">
+<meta property="og:image" content="https://haybitapp.github.io/visit/og.png">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#FFF6E4">
+<link rel="icon" href="../assets/haybit.png">
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;min-height:100dvh;background:#FFF6E4;color:#2B1E33;font:700 18px/1.4 Nunito,ui-rounded,"SF Pro Rounded",system-ui,sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px 20px calc(20px + env(safe-area-inset-bottom));text-align:center}
+main{width:100%;max-width:400px}
+.room{--u:calc(min(100vw - 46px,394px)/78);position:relative;width:calc(78*var(--u));height:calc(70*var(--u));margin:0 auto 22px;box-shadow:0 0 0 3px #2B1E33;background:url(room.png) center bottom/calc(78*var(--u)) auto;image-rendering:pixelated;overflow:hidden}
+.pet{position:absolute;left:calc(22*var(--u));bottom:calc(9*var(--u));width:calc(34*var(--u));height:calc(34*var(--u));background-size:calc(18*34*var(--u)) calc(16*34*var(--u));image-rendering:pixelated;animation:hop 2.4s steps(6) infinite}
+@keyframes hop{0%,60%,100%{transform:none}70%{transform:translateY(-14%)}80%{transform:none}90%{transform:translateY(-10%)}}
+@media (prefers-reduced-motion:reduce){.pet{animation:none}}
+h1{font-size:27px;line-height:1.2;margin:0 0 8px;font-weight:900;overflow-wrap:anywhere}
+p{margin:0 0 20px;color:#6B5A6E}
+a.b{display:block;padding:15px;margin:0 0 12px;border:3px solid #2B1E33;color:#2B1E33;text-decoration:none;background:#FFFDF6;box-shadow:inset 0 -5px 0 rgba(43,30,51,.16);font-weight:800}
+a.b.go{background:#7FBF5F}
+a.b:active{transform:translateY(2px)}
+a:focus-visible{outline:3px solid #F2607A;outline-offset:3px}
+.code{font:900 32px/1 ui-monospace,Menlo,monospace;letter-spacing:.12em;margin:0 0 18px}
+small{display:block;font-size:14px;font-weight:600;color:#6B5A6E}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+<div class="room"><div class="pet" id="pet" role="img"></div></div>
+<h1 id="h"></h1>
+<p id="t"></p>
+<div class="code" id="c" hidden></div>
+<a class="b go" id="open" href="haybit://visit"></a>
+<a class="b" id="ios" href="https://apps.apple.com/app/id6819600318"></a>
+<a class="b" id="and" href="https://play.google.com/store/apps/details?id=app.haybit"></a>
+<small id="n"></small>
+</main>
+<script>
+(function(){
+// what follows # never leaves this phone
+var q=new URLSearchParams(location.hash.slice(1)),$=function(i){return document.getElementById(i)};
+var FORMS=["egg", "mochi", "pup", "owlet", "bun", "coon", "kitten", "hound", "owl", "moonbun", "raccoon", "cat", "dragon", "bat", "chick", "duofox"],HATS=["none", "sprout", "beanie", "party", "crown", "flower", "jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"];
+var tr=(navigator.language||"").slice(0,2)==="tr",cut=function(s,n){return Array.from((s||"").replace(/[\u0000-\u001f\u200b-\u200f\u202a-\u202e\u2066-\u2069]/g,"").trim()).slice(0,n).join("")};
+var pet=cut(q.get("p"),12),who=cut(q.get("o"),16),code=(q.get("c")||"").toUpperCase();
+if(!/^[A-Z0-9]{8}$/.test(code))code="";
+var f=Math.max(1,FORMS.indexOf(code&&!pet?"duofox":q.get("f"))),h=Math.max(0,HATS.indexOf(q.get("h"))),s=q.get("s")==="1"?"s":"",el=$("pet"),k=0;
+el.style.backgroundPosition="calc("+(-34*h)+"*var(--u)) calc("+(-34*f)+"*var(--u))";
+function draw(){el.style.backgroundImage="url("+(k++%4<3?"a":"b")+s+".png)"}
+draw();if(!matchMedia("(prefers-reduced-motion:reduce)").matches)setInterval(draw,600);
+document.documentElement.lang=tr?"tr":"en";
+var visit=pet&&who;
+$("h").textContent=visit?(tr?pet+" kapında!":pet+" is at your door!"):code?(tr?"Birlikte bir hayvan büyütelim mi?":"Shall we raise a pet together?"):(tr?"Seninki neye dönüşürdü?":"What would yours become?");
+$("t").textContent=visit?(tr?"Gönderen: "+who+". Kapıyı açarsan bugün odanda gezer.":who+" sent it. Open the door and it walks around your room today."):code?(tr?"İkinizin alışkanlıkları aynı hayvanı besler. Kodun:":"Both of your habits feed the same pet. Your code:"):(tr?"Alışkanlıkların bir piksel hayvanı besler.":"Your habits feed a pixel pet.");
+if(code){$("c").hidden=false;$("c").textContent=code}
+$("open").textContent=code&&!visit?(tr?"Haybit'te aç":"Open in Haybit"):(tr?"Kapıyı aç":"Open the door");
+$("open").href="haybit://visit"+location.hash;
+$("ios").textContent=tr?"Haybit'i indir":"Get Haybit";
+$("and").textContent=tr?"Google Play'den indir":"Get it on Google Play";
+$("n").textContent=tr?"Haybit yeni mi kurulacak? Kur, sonra bu bağlantıya bir daha dokun. Reklam yok, hesap yok.":"New here? Install Haybit, then tap this link once more. No ads, no account.";
+var ua=navigator.userAgent,droid=/Android/i.test(ua),ios=/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1);
+$("ios").hidden=droid;$("and").hidden=ios;$("open").hidden=!(droid||ios)||!(visit||code);
+})();
+</script>
+</body>
+</html>
